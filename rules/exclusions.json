@@ -1,0 +1,140 @@
+{
+  "version": "0.1",
+  "domain": "elettrico",
+  "principles": {
+    "no_prescriptive_behavior": true,
+    "human_decision_always": true,
+    "do_not_assume_context": true
+  },
+  "exclusions": [
+    {
+      "id": "out_of_operating_radius",
+      "description": "Richiesta fuori dal raggio operativo impostato dalla ditta",
+      "condition": {
+        "type": "distance",
+        "operator": ">",
+        "value_source": "company_config.operating_radius_km"
+      },
+      "action": {
+        "flag": "out_of_area",
+        "impact_on_value": "down",
+        "note": "Fuori raggio operativo"
+      }
+    },
+    {
+      "id": "price_only_no_details",
+      "description": "Richiesta solo prezzo senza informazioni minime",
+      "condition": {
+        "keywords_any": ["quanto costa", "prezzo", "costo"],
+        "missing_any": ["descrizione_lavoro", "luogo"]
+      },
+      "action": {
+        "flag": "price_without_details",
+        "impact_on_value": "down",
+        "note": "Prezzo richiesto senza dettagli"
+      }
+    },
+    {
+      "id": "vague_request",
+      "description": "Richiesta troppo generica e non operativa",
+      "condition": {
+        "text_length_chars": { "operator": "<", "value": 20 },
+        "no_keywords_detected": true
+      },
+      "action": {
+        "flag": "vague_request",
+        "impact_on_value": "down",
+        "note": "Richiesta generica"
+      }
+    },
+    {
+      "id": "unrealistic_expectations",
+      "description": "Aspettative irrealistiche su tempi o costi",
+      "condition": {
+        "keywords_any": [
+          "subito",
+          "in giornata",
+          "domani",
+          "spendendo poco",
+          "economico",
+          "velocissimo"
+        ]
+      },
+      "action": {
+        "flag": "unrealistic_expectations",
+        "impact_on_value": "down",
+        "note": "Aspettative irrealistiche"
+      }
+    },
+    {
+      "id": "spam_or_marketing",
+      "description": "Messaggi non pertinenti al lavoro elettrico",
+      "condition": {
+        "keywords_any": [
+          "seo",
+          "marketing",
+          "posizionamento",
+          "collaborazione commerciale",
+          "investimento",
+          "crypto",
+          "trading",
+          "offerta imperdibile",
+          "vuoi guadagnare",
+          "guadagnare",
+          "clicca qui",
+          "promo",
+          "marketing",
+          "bitcoin",
+          "trading"
+          
+        ]
+      },
+      "action": {
+        "flag": "spam",
+        "impact_on_value": "exclude",
+        "note": "Messaggio non pertinente"
+      }
+    },
+    {
+      "id": "internal_message",
+      "description": "Messaggi interni all'azienda",
+      "condition": {
+        "sender_type": "internal"
+      },
+      "action": {
+        "flag": "internal",
+        "impact_on_value": "none",
+        "note": "Messaggio interno - solo log"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "active_site_exception",
+      "description": "Se cantiere attivo esplicito, non applicare esclusioni bloccanti",
+      "applies_when": {
+        "site_active": true
+      },
+      "overrides": [
+        "price_only_no_details",
+        "vague_request",
+        "unrealistic_expectations"
+      ]
+    },
+    {
+      "id": "habitual_client_exception",
+      "description": "Cliente abituale: abbassa severità esclusioni",
+      "applies_when": {
+        "sender_type": "habitual"
+      },
+      "effect": {
+        "impact_modifier": "soften"
+      }
+    }
+  ],
+  "notes": [
+    "Le esclusioni NON sono rifiuti automatici.",
+    "Servono solo a segnalare e abbassare priorità o valore.",
+    "Nessuna esclusione deve dire cosa fare al datore."
+  ]
+}

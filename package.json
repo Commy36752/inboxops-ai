@@ -1,0 +1,14 @@
+{
+  "name": "inboxops-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+  "run": "node src/index.js",
+  "ui": "node src/ui-server.js",
+  "smoke": "node tools/smoke_a3.js"
+},
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

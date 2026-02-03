@@ -1,0 +1,194 @@
+{
+  "version": "0.1",
+  "language": "it",
+  "domain": "elettrico",
+  "tone": "misto_tecnico_colloquiale",
+  "groups": [
+    {
+      "id": "cantiere_attivo",
+      "label": "Cantiere / lavoro in corso",
+      "keywords": [
+        "cantiere",
+        "lavoro in corso",
+        "come da accordi",
+        "in aggiunta",
+        "extra",
+        "fuori capitolato",
+        "da completare",
+        "finiture",
+        "acconto",
+        "pagamento",
+        "stato avanzamento"
+      ]
+    },
+    {
+      "id": "illuminazione",
+      "label": "Illuminazione",
+      "keywords": [
+        "punto luce",
+        "aggiunta punto luce",
+        "lampada",
+        "lampade",
+        "plafoniera",
+        "faretti",
+        "faretto",
+        "luce",
+        "luci",
+        "illuminazione",
+        "mansarda",
+        "soggiorno",
+        "cucina"
+      ]
+    },
+    {
+      "id": "prese_frutti",
+      "label": "Prese / frutti / scatole",
+      "keywords": [
+        "presa",
+        "prese",
+        "aggiungere presa",
+        "frutti",
+        "cambio frutti",
+        "tipologia frutti",
+        "scatola",
+        "scatole",
+        "placche",
+        "interruttore",
+        "interruttori"
+      ]
+    },
+    {
+      "id": "infilaggi_cavi",
+      "label": "Infilaggi / linee / cavi",
+      "keywords": [
+        "infilare",
+        "infilaggio",
+        "infilaggi",
+        "tirare cavo",
+        "tirare linea",
+        "passare cavo",
+        "linea",
+        "linea cucina",
+        "sezione cavo",
+        "cavo",
+        "posa tubi",
+        "tubi"
+      ]
+    },
+    {
+      "id": "guasti_urgenze",
+      "label": "Guasti / urgenze",
+      "keywords": [
+        "guasto",
+        "non funziona",
+        "non va",
+        "salta",
+        "salvavita",
+        "magnetotermico",
+        "differenziale",
+        "corto circuito",
+        "scintille",
+        "odore di bruciato",
+        "scossa",
+        "senza corrente",
+        "blackout",
+        "urgente"
+      ]
+    },
+    {
+      "id": "impianti_speciali",
+      "label": "Impianti speciali",
+      "keywords": [
+        "antifurto",
+        "allarme",
+        "telecamere",
+        "videosorveglianza",
+        "citofono",
+        "videocitofono",
+        "impianto citofonico",
+        "cancello",
+        "cancello elettrico",
+        "automazione",
+        "basculante",
+        "serranda"
+      ]
+    },
+    {
+      "id": "reti_dati",
+      "label": "Reti dati / cablaggi",
+      "keywords": [
+        "rete",
+        "rete dati",
+        "cavo dati",
+        "ethernet",
+        "lan",
+        "rack",
+        "armadio rack",
+        "switch",
+        "router",
+        "wifi",
+        "antenna",
+        "antenna tv"
+      ]
+    },
+    {
+      "id": "verifiche_collaudi",
+      "label": "Verifiche / collaudi",
+      "keywords": [
+        "controllo impianto",
+        "verifica impianto",
+        "collaudo",
+        "messa a terra",
+        "misura terra",
+        "prova impianto",
+        "certificazione",
+        "dichiarazione"
+      ]
+    },
+    {
+      "id": "preventivi_prezzi",
+      "label": "Preventivi / prezzi",
+      "keywords": [
+        "preventivo",
+        "prezzo",
+        "costo",
+        "quanto costa",
+        "spesa",
+        "in economia",
+        "preventivo separato"
+      ]
+    },
+    {
+      "id": "interno_azienda",
+      "label": "Messaggi interni",
+      "keywords": [
+        "domani",
+        "oggi",
+        "fai",
+        "fare",
+        "da fare",
+        "completare",
+        "vedi",
+        "ricordati",
+        "chiudi"
+      ]
+    },
+    {
+  "id": "richiesta_nuova",
+  "label": "Richiesta nuova",
+  "keywords": [
+    "richiesta nuova",
+    "nuova richiesta",
+    "nuovo lavoro",
+    "nuova installazione",
+    "nuovo impianto"
+  ]
+}
+
+  ],
+  "notes": [
+    "Le parole chiave servono solo a classificare, non a decidere.",
+    "La presenza di keyword di cantiere NON implica automaticamente cantiere attivo se non esplicito.",
+    "Il contesto esplicito viene valutato dal motore, non da questo file."
+  ]
+}

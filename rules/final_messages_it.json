@@ -1,0 +1,54 @@
+{
+  "richiesta_nuova": {
+    "waiting_followup": {
+      "high": "Ricevuto. Se è urgente: dimmi subito **indirizzo** e **cosa non funziona**. Se puoi manda una foto del **quadro**: ti dico al volo se riesco a intervenire oggi.",
+      "normal": "Ricevuto 👍 Per dirti costo e disponibilità mi servono 3 cose:\n1) **cosa va fatto** (o che problema fa)\n2) **indirizzo/zona**\n3) **quando ti serve** (oggi/questa settimana/non urgente)\nSe puoi manda **1–2 foto** del punto (quadro, presa, lampada).",
+      "low": "Ricevuto 👍 Mandami:\n1) **cosa va fatto**\n2) **indirizzo/zona**\n3) **quando ti serve**\nSe hai foto, aiutano: così ti preparo stima e disponibilità."
+    },
+    "completed": {
+      "normal": "Perfetto, ti confermo fattibilità e ti propongo 2 fasce orarie con una stima chiara (materiali + manodopera)."
+    }
+  },
+  "cantiere_attivo": {
+    "waiting_followup": {
+      "high": "Ok, se il cantiere è bloccato: dimmi **cosa manca**, **dove** e **entro quando**. Se hai foto/schemino, mandamelo: ti preparo **stima e tempi** subito.",
+      "normal": "Ok, è un extra su cantiere in corso. Mi servono:\n1) **che extra** (aggiunta/spostamento/variante)\n2) **dove** (piano/locale/linea)\n3) **urgenza** e se blocca altre lavorazioni\nSe hai foto o schema anche veloce, meglio: ti preparo **stima e tempi**.",
+      "low": "Ok. Mandami **extra + zona + urgenza** e preparo stima e tempi."
+    },
+    "completed": {
+      "normal": "Preso in carico. Ti mando **proposta operativa** con materiali, tempi e impatto sul capitolato. Se serve, fissiamo un sopralluogo rapido."
+    }
+  },
+  "generico": {
+    "waiting_followup": {
+      "high": "Capito. È un’urgenza: dimmi **indirizzo** e **cosa succede** (1 riga). Se puoi manda foto/video del punto o del quadro.",
+      "normal": "Chiaro. Per capire bene: è un **guasto** o un **lavoro da fare**?\nDimmi **dove** (città/zona) e **cosa succede** in 1 riga. Se hai foto/video, mandali.",
+      "low": "Ok. Dimmi **cosa** e **dove** e ti rispondo con la soluzione migliore e ti dico come procedere."
+    },
+    "completed": {
+      "normal": "Ok, grazie. Ti rispondo con la soluzione migliore e i prossimi step."
+    }
+  },
+  "guasti_urgenze": {
+  "waiting_followup": {
+    "high": "Ricevuto. Se è urgente: dimmi subito **indirizzo** e **cosa è rimasto senza corrente**. Se puoi manda una foto del **quadro** (salvavita e interruttori): ti dico al volo se riesco a intervenire oggi.",
+    "normal": "Ok. Per gestirlo bene mi servono 3 cose:\n1) **indirizzo/zona**\n2) è scattato il **salvavita** o un **magnetotermico**? Resta su o riscatta subito?\n3) cosa era acceso quando è scattato\nSe puoi manda una **foto del quadro**."
+  },
+  "completed": {
+    "normal": "Perfetto, grazie. Ti dico subito la priorità e ti propongo una fascia per l’intervento. Se serve, arrivo con i ricambi giusti."
+  }
+ },
+  "excluded": {
+    "completed": {
+      "normal": "Grazie. Questa richiesta non rientra nelle mie lavorazioni."
+    }
+  },
+  "_default": {
+    "waiting_followup": {
+      "normal": "Ricevuto. Mandami **cosa serve, dove e quando** (più una foto se puoi) e ti rispondo con la soluzione migliore."
+    },
+    "completed": {
+      "normal": "Perfetto, grazie. Ti rispondo a breve con i prossimi step."
+    }
+  }
+}

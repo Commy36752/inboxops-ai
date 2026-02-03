@@ -1,0 +1,92 @@
+{
+  "version": "0.1",
+  "domain": "elettrico",
+  "principle": "scoring_is_indicative_not_prescriptive",
+  "levels": {
+    "high": { "label": "alto", "emoji": "🟢" },
+    "medium": { "label": "medio", "emoji": "🟡" },
+    "low": { "label": "basso", "emoji": "🔴" }
+  },
+  "base_score": 50,
+  "rules": [
+    {
+      "id": "active_site",
+      "description": "Cantiere attivo esplicito",
+      "when": { "site_active": true },
+      "score_delta": 30
+    },
+    {
+  "id": "new_request",
+  "description": "Richiesta nuova (keyword/contesto)",
+  "when": { "text_includes_any": ["richiesta nuova", "nuova richiesta", "nuovo lavoro"] },
+  "score_delta": 0
+    },
+    {
+      "id": "extra_on_site",
+      "description": "Extra o fuori capitolato su lavoro in corso",
+      "when": { "keywords_any": ["extra", "fuori capitolato", "in aggiunta"] },
+      "score_delta": 20
+    },
+    {
+      "id": "safety_risk",
+      "description": "Possibile rischio elettrico",
+      "when": { "keywords_any": ["odore di bruciato", "scintille", "scossa"] },
+      "score_delta": 25
+    },
+    {
+      "id": "technical_work",
+      "description": "Lavoro tecnico qualificato",
+      "when": {
+        "keywords_any": [
+          "quadro",
+          "infilaggio",
+          "linea",
+          "messa a terra",
+          "collaudo",
+          "impianto industriale",
+          "rack"
+        ]
+      },
+      "score_delta": 15
+    },
+    {
+      "id": "habitual_client",
+      "description": "Cliente abituale",
+      "when": { "sender_type": "habitual" },
+      "score_delta": 10
+    },
+    {
+      "id": "price_only",
+      "description": "Richiesta solo prezzo",
+      "when": { "flags_any": ["price_without_details"] },
+      "score_delta": -25
+    },
+    {
+      "id": "vague_request",
+      "description": "Richiesta generica",
+      "when": { "flags_any": ["vague_request"] },
+      "score_delta": -20
+    },
+    {
+      "id": "out_of_area",
+      "description": "Fuori raggio operativo",
+      "when": { "flags_any": ["out_of_area"] },
+      "score_delta": -30
+    },
+    {
+      "id": "internal_message",
+      "description": "Messaggio interno",
+      "when": { "sender_type": "internal" },
+      "score_delta": 0
+    }
+  ],
+  "thresholds": {
+    "high": 70,
+    "medium": 40
+  },
+  "notes": [
+    "Il punteggio serve solo a ordinare le richieste.",
+    "InboxOps non suggerisce azioni.",
+    "Il valore finale può essere rivisto manualmente."
+  ]
+}

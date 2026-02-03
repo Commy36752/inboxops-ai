@@ -1,0 +1,142 @@
+{
+  "version": "0.1",
+  "language": "it",
+  "domain": "elettrico",
+  "tone": "collega_operativo_colloquiale",
+  "rules": {
+    "max_questions_per_request": 1,
+    "bypass_if_site_active": true,
+    "allow_one_minimal_question_on_site_active_only_if_ambiguous": true,
+    "no_prescriptive_language": true
+  },
+  "context_detection": {
+    "explicit_site_markers": [
+      "cantiere",
+      "come da accordi",
+      "fuori capitolato",
+      "in aggiunta",
+      "da completare",
+      "lavoro in corso",
+      "extra",
+      "acconto",
+      "pagamento"
+    ]
+  },
+  "question_sets": [
+  
+    {
+      "id": "context_clarification",
+      "applies_when": {
+        "context_explicit": false,
+        "site_active": "unknown",
+        "ambiguity": true
+      },
+      "question": "È un extra su un lavoro in corso o una richiesta nuova?"
+    },
+    {
+  "id": "new_request_details",
+  "questions": [
+    "Che tipo di intervento è? (impianto nuovo, ampliamento, modifica, guasto)",
+    "Dove si trova il lavoro e quando ti serve?",
+    "Hai foto/schemi o serve sopralluogo?",
+    "Vuoi un preventivo indicativo o un computo dettagliato?"
+  ]
+    },
+    {
+      "id": "point_light",
+      "applies_when": {
+        "keywords_any": ["punto luce", "aggiunta punto luce", "faretti", "lampada"],
+        "site_active": false
+      },
+      "question": "Punto già predisposto?"
+    },
+    {
+      "id": "socket_addition",
+      "applies_when": {
+        "keywords_any": ["presa", "aggiungere presa", "frutto", "scatola"],
+        "site_active": false
+      },
+      "question": "Serve traccia o è già predisposto?"
+    },
+    {
+      "id": "cable_pull",
+      "applies_when": {
+        "keywords_any": ["infilare", "infilaggio", "tirare linea", "passare cavo"],
+        "site_active": false
+      },
+      "question": "Parliamo di una linea nuova o di una già esistente?"
+    },
+    {
+      "id": "cable_pull_on_site_ambiguous",
+      "applies_when": {
+        "keywords_any": ["infilare", "infilaggio", "linea"],
+        "site_active": true,
+        "ambiguity": true
+      },
+      "question": "Quale linea?"
+    },
+    {
+      "id": "gate_issue",
+      "applies_when": {
+        "keywords_any": ["cancello", "basculante", "serranda", "non si apre", "non si chiude"],
+        "site_active": false
+      },
+      "question": "È un guasto o una nuova installazione?"
+    },
+    {
+      "id": "alarm_issue",
+      "applies_when": {
+        "keywords_any": ["antifurto", "allarme", "sensori", "sirena"],
+        "site_active": false
+      },
+      "question": "È un problema su un impianto esistente o una nuova installazione?"
+    },
+    {
+      "id": "camera_install",
+      "applies_when": {
+        "keywords_any": ["telecamere", "videosorveglianza", "nvr", "dvr"],
+        "site_active": false
+      },
+      "question": "Interno o esterno?"
+    },
+    {
+      "id": "network_cabling",
+      "applies_when": {
+        "keywords_any": ["rete", "cavo dati", "ethernet", "rack"],
+        "site_active": false
+      },
+      "question": "Nuova posa o ampliamento?"
+    },
+    {
+      "id": "inspection_testing",
+      "applies_when": {
+        "keywords_any": ["controllo impianto", "collaudo", "verifica", "messa a terra"],
+        "site_active": false
+      },
+      "question": "Solo verifica o serve anche intervento?"
+    },
+    {
+      "id": "urgent_safety",
+      "applies_when": {
+        "keywords_any": ["odore di bruciato", "scintille", "scossa", "corto circuito"],
+        "site_active": "any"
+      },
+      "question": "C’è rischio o odore di bruciato?"
+    },
+    {
+      "id": "availability_time",
+      "applies_when": {
+        "keywords_any": ["quando puoi", "tempistiche", "disponibilità"],
+        "site_active": false,
+        "ambiguity": true
+      },
+      "question": "Hai una tempistica indicativa?"
+    }
+  ],
+  "notes": [
+    "Se context_explicit=true e site_active=true: zero domande.",
+    "Se site_active=true ma ambiguity=true: consentita UNA domanda tecnica minima.",
+    "Cliente abituale NON implica cantiere attivo.",
+    "Nessuna domanda didattica o prescrittiva."
+  ]
+}
