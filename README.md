@@ -1,3 +1,5 @@
+![release](https://img.shields.io/github/v/release/commy36752/inboxops-ai)
+
 # InboxOps-AI
 Smart message triage & reply generator per artigiani e professionisti.
 
